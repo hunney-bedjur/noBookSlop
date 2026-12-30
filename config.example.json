@@ -1,0 +1,8 @@
+{
+  "_comment": "Copy to config.json and fill in. Every key is optional for a local test build; privacy_url and contact_email are required for a store package. Without repo_url, wrong-flag reports go to the clipboard for contact_email and no authors list is downloaded. known_authors_url defaults to known-authors.json on the main branch of repo_url when repo_url is a GitHub repository.",
+  "repo_url": "https://github.com/<your-account>/noBookSlop",
+  "privacy_url": "https://hunney-bedjur.in/privacy/nobookslop",
+  "contact_email": "<address shown to users>",
+  "firefox_id": "nobookslop@<your-domain-or-name>",
+  "known_authors_url": "https://raw.githubusercontent.com/<your-account>/noBookSlop/main/known-authors.json"
+}
