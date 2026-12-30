@@ -1,0 +1,8 @@
+/* noBookSlop: the only styles applied to Amazon's own elements. Everything else is in Shadow DOM. */
+nobookslop-ui { display: block; }
+:is([data-nbs="slop"], [data-nbs="known"], [data-nbs="blocked"]):not([data-nbs-shown]) > :not(nobookslop-ui) { filter: grayscale(1) opacity(.4); }
+[data-nbs-hide]:not([data-nbs-shown]) > :not(nobookslop-ui) { display: none !important; }
+/* Compact cards (store front, carousels): the notice is laid over the card from its wrapper, because the
+   card's own content is in a shadow root; the card itself is greyed. */
+[data-nbs-compact]:is([data-nbs="slop"], [data-nbs="known"], [data-nbs="blocked"]):not([data-nbs-shown]) { filter: grayscale(1) opacity(.4); }
+[data-nbs-compact][data-nbs-hide]:not([data-nbs-shown]) { visibility: hidden; }

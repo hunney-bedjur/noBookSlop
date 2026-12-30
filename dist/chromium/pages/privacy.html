@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>noBookSlop privacy policy</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+.col{gap:16px}
+.col h1{margin-bottom:8px}
+.col h2{margin-top:32px}
+.col p,.col li,.col td{color:var(--muted)}
+.col ul{margin:0;padding-left:24px;display:grid;gap:8px}
+.col b{color:var(--text)}
+table{border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--hair);padding:12px 24px 12px 0}
+</style>
+</head>
+<body>
+<header class="band"><img class="logo" src="../icons/logo.svg" alt="noBookSlop"></header>
+<main class="col read">
+<h1>noBookSlop privacy policy</h1>
+<p>Last updated: 29 December 2026</p>
+<p>noBookSlop is a browser extension, published by hunney_bedjur, that checks books on amazon.in for signs of AI generation and marks the ones that look doubtful. This policy covers the extension only.</p>
+<p>The short version: every check runs inside your browser. I have no server, so I receive nothing about you, the books you look at or your Amazon account, unless you choose to send me a report.</p>
+<h2>Before you turn it on</h2>
+<p>The extension does nothing when it is first installed. It opens a page that explains what it reads, and it starts only after you choose one of two options there: keep it on, so that books are checked as you browse, or check a page only when you ask. You can switch between the two, or turn it off, at any time from the toolbar button.</p>
+<h2>What it reads</h2>
+<p>On amazon.in search results, book pages, author stores, category pages and bestseller lists, and in the review lists it requests, it reads:</p>
+<ul><li>book details: title, author, format, publisher, publication date, description, rating and number of ratings</li><li>Amazon's summary of the reviews, and the reviews themselves: stars, title, text, date and helpful votes</li><li>the greeting in the account menu, to see whether you are signed in. The greeting contains your first name. The name is not saved.</li></ul>
+<p>It does not run on your cart, checkout, payment, order or account pages, in private (Incognito) windows, or on any other website. It does not read your passwords or cookies.</p>
+<h2>Pages it opens in the background</h2>
+<p>To check a book in a list, noBookSlop requests that book's page from Amazon. If you are signed in, it also requests the book's 1-star reviews, and sometimes its 2-star reviews. That is up to three requests per book, for the books on your screen and the next few, and never more than 450 in any hour. On a book's own page it requests only the reviews.</p>
+<p>Your browser sends these requests with your Amazon session, as it does when you open a page yourself. Amazon therefore receives them from your account, for books you may never have clicked on, and may treat them as pages you viewed. Amazon's own privacy notice covers what it does with them. You can turn off the review requests in Options, or turn off the extension to stop all of them.</p>
+<h2>What it keeps on your device</h2>
+<p>All of this stays in your browser's extension storage:</p>
+<table><tr><th>What</th><th>How long</th></tr><tr><td>Results: the book's title, author, format, publisher, publication date and Amazon ID, the verdict and the reasons for it, and whether you were signed in</td><td>14 days, or 60 days for flagged books. Up to 5,000 books</td></tr><tr><td>Authors seen in your results, with the titles and release dates of their books and any of their books flagged by readers</td><td>90 days after you last saw one of their books. Up to 2,000 authors</td></tr><tr><td>Your settings, your trusted and blocked lists, and the date you turned noBookSlop on</td><td>Until you change them or remove the extension</td></tr><tr><td>The times of recent requests to Amazon, used to limit the pace</td><td>One hour, cleared as you browse</td></tr></table>
+<p>This is a partial record of the books you have looked at on amazon.in. It is used only to avoid asking Amazon again and to compare an author's books. Expired entries are deleted while you use noBookSlop.</p>
+<p><b>Options &gt; Clear saved results</b> deletes the first two at once. Removing the extension deletes everything.</p>
+<h2>What leaves your browser</h2>
+<p>Apart from the requests to Amazon described above, three things can:</p>
+<ul><li><b>The known authors list.</b> noBookSlop can use a public list of authors kept on GitHub. If your version has a download address (Options &gt; Known AI authors says so), it fetches the list once a day and keeps a copy on your device. GitHub receives your IP address, as with any download. The request contains nothing about you or your books. Turning the list off in Options stops the download.</li><li><b>Reports of a wrong flag.</b> "Report a wrong flag" prepares a report with the book, the verdict and the reasons. Depending on your version, it is copied to your clipboard for you to e-mail, or opened as a draft GitHub issue. Opening the draft passes the report to GitHub to fill in the form; it is posted only when you submit it. GitHub issues are public and appear under your GitHub name.</li><li><b>Diagnostics.</b> "Copy diagnostic report" and "Save this page" put a report or a file on your own computer. The saved page has your name, delivery location and Amazon identifiers removed. Automatic removal can miss something, so look through the file before you share it.</li></ul>
+<p>There are no analytics, advertisements or tracking, and nothing is sold or passed on to anyone.</p>
+<h2>Limited use</h2>
+<p>The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements. The same applies to everything noBookSlop reads on amazon.in: it is used only to check books and show you the result, it is not sold, it is not used for advertising or credit decisions, and no person reads it unless you send it to me.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the date at the top changes with it. If the extension starts to read, keep or send anything new, it will stop and ask you to agree again first.</p>
+<h2>Contact</h2>
+<p>Questions about this policy, or about a book that was wrongly marked: email <a href="mailto:talktohunney.bedjur@gmail.com" target="_blank" rel="noopener">talktohunney.bedjur@gmail.com</a>, or use the contact form at <a href="https://hunney-bedjur.in/#contact" target="_blank" rel="noopener">hunney-bedjur.in</a>.</p>
+<p>noBookSlop is not affiliated with or endorsed by Amazon. Its verdicts are estimates from public listing data and do not prove that a book was written by AI.</p>
+</main>
+</body>
+</html>

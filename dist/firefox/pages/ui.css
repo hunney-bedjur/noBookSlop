@@ -1,0 +1,104 @@
+/*
+ * noBookSlop extension pages: hunney_bedjur design system v3.2. Colours repeat shared/theme.js (checked by the unit tests).
+ * Spacing uses 4, 8, 12, 16, 24, 32, 40, 48, 56 only; radius is 4 for controls and 8 for panels.
+ */
+:root{
+  --ground:#1D1C1B;--surface:#262523;--raised:#2F2E2B;--hover:#363431;--hair:#3B3936;--ctl:#807C75;
+  --ctl-hover:#8A867F;--crown:#EBE4DD;--crown-hover:#F6F1EB;--crown-pressed:#D9D0C6;--on-crown:#1D1C1B;--on-crown-muted:#5C564F;
+  --on-crown-ok:#2F7A4E;--on-crown-attn:#8A5A00;--text:#EBE4DD;--muted:#B8B1A8;--faint:#9E978E;--focus:#E4576A;
+  --crimson:#A81C32;--crimson-line:#E4576A;--attn-soft:#33291A;--attn-text:#E0BF78;--done-text:#8CCBA2;
+  --fault:#C0272D;--fault-soft:#3A1F1D;--fault-text:#F08A80;--review-bar:#FFE066;--review-text:#1D1C1B;--review-muted:#4A4740;
+  --known-text:#FFF8F2;--known-muted:#F6DCD9;--known-deep:#5E0F1C;--page-faint:#6B6B6B;--page-line:#BBBBBB;
+  --font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:dark}
+html,body{margin:0}
+body{font:14px/20px var(--font);background:var(--ground);color:var(--text);font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+button,input,select{font:inherit}
+a{color:var(--text);text-underline-offset:2px}
+p{margin:0}
+b{font-weight:600}
+h1{font-size:24px;line-height:32px;margin:0;font-weight:600}
+h2{font-size:16px;line-height:24px;margin:0;font-weight:600}
+
+/* crown band */
+.band{height:56px;background:var(--crown);color:var(--on-crown);display:flex;align-items:center;gap:8px;padding:0 48px;border-bottom:3px solid var(--crimson)}
+.band .logo{height:32px;width:auto;flex:none}
+.band .sp{flex:1}
+.band :focus-visible{outline-color:var(--on-crown)}
+.chip{white-space:nowrap;display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--on-crown-muted)}
+.dot.ok{background:var(--on-crown-ok)}
+.dot.attn{background:var(--on-crown-attn)}
+.icon{width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:4px;background:none;color:var(--on-crown);cursor:pointer}
+.icon:hover{background:var(--crown-hover)}
+.icon:active{background:var(--crown-pressed)}
+
+/* buttons: filled, outlined, underlined */
+.btn{display:inline-block;border-radius:4px;min-height:36px;padding:7px 16px;border:1px solid var(--ctl);background:var(--raised);color:var(--text);cursor:pointer;text-align:center;text-decoration:none}
+.btn:hover{background:var(--hover);border-color:var(--ctl-hover)}
+.btn:active{background:var(--surface)}
+.btn.primary{background:var(--crown);border-color:var(--crown);color:var(--on-crown);font-weight:600}
+.btn.primary:hover{background:var(--crown-hover)}
+.btn.primary:active{background:var(--crown-pressed)}
+.link{border:0;background:none;padding:2px 0;min-height:24px;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.link:hover{color:var(--text)}
+.acts{display:flex;gap:12px 24px;flex-wrap:wrap;align-items:center}
+
+/* text */
+.lbl{color:var(--muted);font-size:12px;line-height:16px;font-weight:600}
+.help{color:var(--faint);font-size:12px;line-height:16px}
+.muted{color:var(--muted)}
+
+/* fields */
+.field{display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.row>div:first-child{display:grid;gap:4px}
+.switch{width:40px;height:24px;border:0;background:none;padding:2px 0;cursor:pointer;flex:none}
+.switch span{display:block;width:40px;height:20px;border-radius:10px;background:var(--raised);border:1px solid var(--ctl);position:relative}
+.switch span::after{content:"";position:absolute;top:2px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--muted);transition:left .15s ease-out}
+.switch[aria-checked="true"] span{background:var(--crown);border-color:var(--crown)}
+.switch[aria-checked="true"] span::after{left:21px;background:var(--ground)}
+.seg{display:flex;background:var(--raised);border:1px solid var(--ctl);border-radius:4px;padding:2px;gap:2px}
+.seg button{flex:1;min-height:30px;border:1px solid transparent;background:none;color:var(--muted);border-radius:2px;padding:4px 8px;cursor:pointer}
+.seg button:hover{color:var(--text)}
+.seg button[aria-checked="true"]{background:var(--hover);border-color:var(--crimson-line);color:var(--text);font-weight:600}
+
+/* diagnostic block: the one filled container a screen may have */
+.diag{border-radius:8px;padding:16px 24px;display:grid;grid-template-columns:20px 1fr;gap:4px 12px}
+.diag.attn{background:var(--attn-soft)}
+.diag.fault{background:var(--fault-soft)}
+.diag .warn{color:var(--attn-text)}
+.diag.fault .warn{color:var(--fault-text)}
+.diag .dt{font-weight:600}
+.diag .dd{grid-column:2;color:var(--muted)}
+.notsaved{background:var(--fault-soft);color:var(--text);padding:12px 24px;text-align:center}
+
+/* the publisher, with the badger */
+.publisher{display:flex;align-items:center;gap:16px;color:var(--muted)}
+.publisher img{height:56px;width:56px;padding:4px;flex:none;border-radius:8px;background:var(--crown)}
+.publisher>div{display:grid;gap:4px}
+.publisher b{color:var(--text)}
+
+/* full pages: a centred column on the ground */
+.col{margin:0 auto;padding:40px 24px 72px;display:grid;gap:56px}
+.col.form{max-width:608px}
+.col.read{max-width:848px}
+.group{display:grid;gap:24px}
+.group>[role=status]:empty{margin-top:-24px} /* stays in place for screen readers, takes no room */
+
+@media (max-width:600px){.band{padding:0 16px}}
+@media (prefers-reduced-motion:reduce){.switch span::after{transition:none}}
+/* Windows contrast themes replace fills with their own, so shapes drawn with a fill need a system colour */
+@media (forced-colors:active){
+  .switch span::after{background:ButtonText}
+  .switch[aria-checked="true"] span,.switch[aria-checked="true"] span::after{background:Highlight;border-color:ButtonText}
+  .switch[aria-checked="true"] span::after{background:HighlightText}
+  .seg button[aria-checked="true"]{border-color:Highlight}
+  .dot{background:CanvasText!important}
+  .band .logo{forced-color-adjust:none;background:var(--crown);padding:4px;border-radius:4px}
+}

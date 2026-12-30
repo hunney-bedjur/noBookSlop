@@ -1,0 +1,126 @@
+{
+  "manifest_version": 3,
+  "name": "noBookSlop",
+  "short_name": "noBookSlop",
+  "version": "1.0.0",
+  "description": "Checks books on amazon.in for signs of AI generation. Greys out strong cases and marks uncertain ones for review.",
+  "author": "hunney_bedjur",
+  "incognito": "not_allowed",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "noBookSlop",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.amazon.in/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.amazon.in/s?*",
+        "https://www.amazon.in/s/*",
+        "https://www.amazon.in/dp/*",
+        "https://www.amazon.in/*/dp/*",
+        "https://www.amazon.in/gp/product/*",
+        "https://www.amazon.in/gp/aw/d/*",
+        "https://www.amazon.in/b?*",
+        "https://www.amazon.in/b/*",
+        "https://www.amazon.in/*/b?*",
+        "https://www.amazon.in/*/b/*",
+        "https://www.amazon.in/gp/browse.html*",
+        "https://www.amazon.in/amz-books/*",
+        "https://www.amazon.in/gp/bestsellers*",
+        "https://www.amazon.in/gp/new-releases*",
+        "https://www.amazon.in/*zgbs/*",
+        "https://www.amazon.in/kindle-dbs/*",
+        "https://www.amazon.in/stores/*",
+        "https://www.amazon.in/-/*/s?*",
+        "https://www.amazon.in/-/*/s/*",
+        "https://www.amazon.in/-/*/dp/*",
+        "https://www.amazon.in/-/*/gp/product/*",
+        "https://www.amazon.in/-/*/gp/aw/d/*",
+        "https://www.amazon.in/-/*/b?*",
+        "https://www.amazon.in/-/*/b/*",
+        "https://www.amazon.in/-/*/gp/browse.html*",
+        "https://www.amazon.in/-/*/amz-books/*",
+        "https://www.amazon.in/-/*/gp/bestsellers*",
+        "https://www.amazon.in/-/*/gp/new-releases*",
+        "https://www.amazon.in/-/*/kindle-dbs/*",
+        "https://www.amazon.in/-/*/stores/*"
+      ],
+      "js": [
+        "shared/ext.js",
+        "shared/build-config.js",
+        "shared/config.js",
+        "data/marketplaces.js",
+        "shared/text.js",
+        "content/selectors.js",
+        "content/extract.js",
+        "content/logo.js",
+        "shared/claw.js",
+        "shared/theme.js",
+        "content/ui.js",
+        "content/sanitize.js",
+        "content/main.js"
+      ],
+      "css": [
+        "content/page.css"
+      ],
+      "run_at": "document_idle",
+      "exclude_matches": [
+        "https://www.amazon.in/gp/css/*",
+        "https://www.amazon.in/gp/your-account/*",
+        "https://www.amazon.in/your-account*",
+        "https://www.amazon.in/your-orders*",
+        "https://www.amazon.in/gp/legacy/*",
+        "https://www.amazon.in/gp/buy/*",
+        "https://www.amazon.in/checkout/*",
+        "https://www.amazon.in/gp/cart/*",
+        "https://www.amazon.in/cart*",
+        "https://www.amazon.in/gp/history*",
+        "https://www.amazon.in/ap/*",
+        "https://www.amazon.in/ax/*",
+        "https://www.amazon.in/hz/*",
+        "https://www.amazon.in/cpe/*",
+        "https://www.amazon.in/gp/sva/*",
+        "https://www.amazon.in/gp/message*",
+        "https://www.amazon.in/-/*/gp/css/*",
+        "https://www.amazon.in/-/*/gp/your-account/*",
+        "https://www.amazon.in/-/*/your-account*",
+        "https://www.amazon.in/-/*/your-orders*",
+        "https://www.amazon.in/-/*/gp/legacy/*",
+        "https://www.amazon.in/-/*/gp/buy/*",
+        "https://www.amazon.in/-/*/checkout/*",
+        "https://www.amazon.in/-/*/gp/cart/*",
+        "https://www.amazon.in/-/*/cart*",
+        "https://www.amazon.in/-/*/gp/history*",
+        "https://www.amazon.in/-/*/ap/*",
+        "https://www.amazon.in/-/*/ax/*",
+        "https://www.amazon.in/-/*/hz/*",
+        "https://www.amazon.in/-/*/cpe/*",
+        "https://www.amazon.in/-/*/gp/sva/*",
+        "https://www.amazon.in/-/*/gp/message*"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "background/sw.js"
+  },
+  "minimum_chrome_version": "120"
+}

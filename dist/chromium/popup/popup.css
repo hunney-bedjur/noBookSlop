@@ -1,0 +1,14 @@
+/* The popup is a narrow surface, like the task pane in design system v3.2 §8.2: a 48 px band and tighter margins. */
+body{width:380px}
+.band{height:48px;padding:0 12px 0 16px}
+.band .logo{height:28px}
+.pop{padding:24px;display:grid;gap:24px}
+.pop h1{font-size:20px;line-height:28px}
+.lead{display:grid;gap:4px}
+.lead .btn{margin-top:16px;justify-self:start}
+.tally{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}
+.tally li{display:grid;grid-template-columns:32px 1fr}
+.tally .slop{color:var(--fault-text)}
+.tally .review{color:var(--attn-text)}
+.foot{display:grid;gap:12px}
+.report{width:100%;font:12px/16px var(--font);background:var(--raised);color:var(--text);border:1px solid var(--ctl);border-radius:4px;padding:8px;resize:vertical}
